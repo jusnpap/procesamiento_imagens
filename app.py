@@ -154,7 +154,7 @@ with st.sidebar:
         roi_mode = st.selectbox(
             "Ubicación y Delimitación de la Acera (ROI):",
             [
-                "Auto-Detección Inteligente (Seguir orientación detectada por IA)",
+                "Auto-Detección Geométrica (Adaptativa)",
                 "👈 Acera Lateral Izquierda (Vereda a la izquierda, Calzada a la derecha)",
                 "🚶 Acera Central (Paso peatonal centrado)",
                 "👉 Acera Lateral Derecha (Vereda a la derecha, Calzada a la izquierda)",
@@ -162,7 +162,7 @@ with st.sidebar:
                 "Desactivar ROI (Analizar Toda la Imagen)"
             ],
             index=0,
-            help="Enfoca el análisis en la vereda correspondiente (ej. vereda a la izquierda con bolardos, o acera central)."
+            help="El modo automático usa la misma geometría con o sin IA. Para fijar el lado, selecciona izquierda, centro o derecha."
         )
         custom_polygon = None
         if roi_mode.startswith("Personalizado"):
@@ -300,15 +300,7 @@ if roi_mode.startswith("Auto-Detección") or roi_mode.startswith("Automático"):
     if source_choice == "Dataset de Prueba Sintético (5 Casos)":
         _, roi_mask = apply_roi_mask(image_bgr, mode="center")
     else:
-        ai_lado = str(groq_diag.get("lado_acera", "auto")).lower() if groq_diag and groq_diag.get("success") else "auto"
-        if "izq" in ai_lado:
-            _, roi_mask = apply_roi_mask(image_bgr, mode="left")
-        elif "der" in ai_lado:
-            _, roi_mask = apply_roi_mask(image_bgr, mode="right")
-        elif "centro" in ai_lado:
-            _, roi_mask = apply_roi_mask(image_bgr, mode="center")
-        else:
-            _, roi_mask = apply_roi_mask(image_bgr, mode="adaptive")
+        _, roi_mask = apply_roi_mask(image_bgr, mode="adaptive")
 elif "Izquierda" in roi_mode:
     _, roi_mask = apply_roi_mask(image_bgr, mode="left")
 elif "Derecha" in roi_mode:
