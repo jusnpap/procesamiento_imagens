@@ -1,0 +1,38 @@
+﻿id,filename,orig_res,std_res,profile_code,profile_name,confidence_pct,m1_obs,m2_obs,m1_meters,m2_meters,ens_meters,ens_status,latency_ms
+1,WhatsApp Image 2026-11-05 at 5.26.35 PM (1).jpeg,1200x1600,960x1280,NIGHT_SODIUM_HIGH,Iluminación Nocturna Intensa (Sodio Cálido),95.1,1,0,1.13,1.8,1.13,PRECAUCION,116.0
+2,WhatsApp Image 2026-11-05 at 5.26.35 PM.jpeg,1200x1600,960x1280,NIGHT_SODIUM_HIGH,Iluminación Nocturna Intensa (Sodio Cálido),92.2,0,0,1.8,1.8,1.8,ACCESIBLE,105.6
+3,WhatsApp Image 2026-11-05 at 6.03.51 PM (1).jpeg,589x1280,589x1280,DAYLIGHT_NEUTRAL_CONCRETE,Concreto Neutro Estándar (Luz Día),65.4,6,2,0.59,0.88,0.59,BLOQUEADO,67.9
+4,WhatsApp Image 2026-11-05 at 6.03.51 PM (2).jpeg,589x1280,589x1280,DAYLIGHT_NEUTRAL_CONCRETE,Concreto Neutro Estándar (Luz Día),80.6,2,2,1.0,0.86,0.86,PRECAUCION,60.6
+5,WhatsApp Image 2026-11-05 at 6.03.51 PM (3).jpeg,589x1280,589x1280,DAYLIGHT_NEUTRAL_CONCRETE,Concreto Neutro Estándar (Luz Día),65.4,6,2,0.59,0.88,0.59,BLOQUEADO,69.1
+6,WhatsApp Image 2026-11-05 at 6.03.51 PM (4).jpeg,589x1280,589x1280,DAYLIGHT_NEUTRAL_CONCRETE,Concreto Neutro Estándar (Luz Día),80.6,2,2,1.0,0.86,0.86,PRECAUCION,61.7
+7,WhatsApp Image 2026-11-05 at 6.03.51 PM.jpeg,589x1280,589x1280,DAYLIGHT_NEUTRAL_CONCRETE,Concreto Neutro Estándar (Luz Día),74.1,4,4,0.13,0.04,0.01,BLOQUEADO,63.9
+8,pexels-236636281-29714354.jpg,4000x6000,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,65.2,3,4,0.52,0.07,0.07,BLOQUEADO,92.7
+9,pexels-ahmet-ciftci-1413580052-31215988.jpg,3512x6240,720x1280,NIGHT_SODIUM_HIGH,Iluminación Nocturna Intensa (Sodio Cálido),91.8,4,5,1.03,0.39,0.39,BLOQUEADO,92.9
+10,pexels-alan-kabes-364775148-36499966.jpg,3802x5704,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,58.4,3,1,0.34,1.01,0.34,BLOQUEADO,94.7
+11,pexels-alexis-mejia-422907706-15517768.jpg,4000x6000,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,71.4,1,1,1.45,0.0,0.0,BLOQUEADO,91.9
+12,pexels-baro-405354470-36182773.jpg,2731x4096,853x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,78.4,4,2,0.91,0.29,0.18,BLOQUEADO,100.0
+13,pexels-bekirdonmeez-11534563.jpg,2700x3445,1003x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,70.9,8,5,0.93,0.07,0.07,BLOQUEADO,111.5
+14,pexels-billy-van-tran-246994057-12582581.jpg,4480x6720,853x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,52.7,2,3,0.87,0.0,0.0,BLOQUEADO,88.0
+15,pexels-chris-f-38966-10360923.jpg,3650x5509,848x1280,DAYLIGHT_NEUTRAL_CONCRETE,Concreto Neutro Estándar (Luz Día),44.1,3,2,0.74,0.0,0.0,BLOQUEADO,88.4
+16,pexels-evrim-kantar-2163503482-39265397.jpg,4000x6000,853x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,72.0,0,6,1.8,0.22,0.22,BLOQUEADO,88.1
+17,pexels-francogarciafilms-18161452.jpg,3374x6000,720x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,71.9,2,1,0.9,0.0,0.0,BLOQUEADO,91.3
+18,pexels-gasparzaldo-8444109.jpg,3187x4781,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,64.1,1,0,1.57,1.8,1.57,ACCESIBLE,96.0
+19,pexels-igormelnikoff-6150457.jpg,2555x3406,960x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,77.7,1,2,0.97,0.47,0.38,BLOQUEADO,109.3
+20,pexels-introspectivedsgn-12534775.jpg,3648x5472,853x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,76.8,1,1,0.14,1.53,0.14,BLOQUEADO,99.3
+21,pexels-introspectivedsgn-12654948.jpg,3648x5472,853x1280,DAYLIGHT_NEUTRAL_CONCRETE,Concreto Neutro Estándar (Luz Día),75.9,0,1,1.8,0.0,0.0,BLOQUEADO,91.4
+22,pexels-introspectivedsgn-12655010.jpg,3648x5472,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,77.0,2,1,0.6,1.48,0.6,BLOQUEADO,89.1
+23,pexels-introspectivedsgn-12689735.jpg,3648x5472,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,77.3,0,2,1.8,0.0,0.0,BLOQUEADO,92.9
+24,pexels-introspectivedsgn-13583312.jpg,3831x5747,853x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,76.4,2,2,1.31,0.0,0.0,BLOQUEADO,93.2
+25,pexels-introspectivedsgn-5736538.jpg,5472x3648,1280x853,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,41.2,1,5,1.21,0.2,0.2,BLOQUEADO,90.2
+26,pexels-introspectivedsgn-8363082.jpg,3648x5472,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,74.6,1,2,0.46,0.01,0.01,BLOQUEADO,92.1
+27,pexels-introspectivedsgn-8919471.jpg,3648x5472,853x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,64.6,1,3,0.79,0.18,0.18,BLOQUEADO,101.1
+28,pexels-introspectivedsgn-9195135.jpg,3648x5472,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,77.3,0,2,1.8,0.0,0.0,BLOQUEADO,86.4
+29,pexels-introspectivedsgn-9538592.jpg,3648x5472,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,65.7,0,1,1.8,1.45,1.45,ACCESIBLE,90.2
+30,pexels-jackson-tahmoush-172085288-11787098.jpg,4672x4672,1280x1280,WARM_URBAN_LIGHT,Iluminación Cálida Moderada / Farolas Urbanas,51.6,4,0,1.15,1.8,1.15,PRECAUCION,139.0
+31,pexels-jimmy-liao-3615017-35398732.jpg,7952x5304,1280x854,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,64.5,1,0,1.59,1.8,1.59,ACCESIBLE,107.1
+32,pexels-john-one-922896241-30641513.jpg,3758x5637,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,53.0,6,2,0.3,0.0,0.0,BLOQUEADO,100.0
+33,pexels-marco-f-2149532639-40327784.jpg,5152x7728,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,69.7,4,0,0.67,1.8,0.67,BLOQUEADO,91.5
+34,pexels-pnw-prod-7062205.jpg,4024x6048,852x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,73.1,3,2,0.83,0.52,0.52,BLOQUEADO,87.4
+35,pexels-stasm4m-15845619.jpg,4000x6000,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,74.2,1,1,0.86,0.0,0.0,BLOQUEADO,85.1
+36,pexels-theshuttervision-9370029.jpg,3728x5592,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,56.5,3,2,1.02,0.97,0.97,PRECAUCION,95.5
+37,pexels-zeeshaanshabbir-9824728.jpg,3456x5184,853x1280,DARK_SHADOW_ASPHALT,Pavimento en Penumbra / Asfalto Oscuro,70.7,2,3,0.94,0.0,0.0,BLOQUEADO,86.7

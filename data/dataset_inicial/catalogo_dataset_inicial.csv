@@ -1,0 +1,21 @@
+﻿id,archivo,categoria,obstaculo,iluminacion,ancho_m,ratio,estado,desafio
+DS-01,DS01_acera_despejada_concreto.jpg,Acera Despejada (Control),Ninguno (Pavimento continuo),Luz diurna uniforme,1.8,100,ACCESIBLE,Línea base sin falsos positivos en juntas
+DS-02,DS02_poste_luz_central.jpg,Obstáculo Vertical Fijo,Poste de alumbrado público,Luz natural con sombra proyectada,0.72,40,BLOQUEADO,Aislamiento de poste y desacople de sombra
+DS-03,DS03_bache_desnivel_hormigon.jpg,Desniveles y Deterioro,Bache profundo con grietas,Luz difusa de tarde,0.61,34,BLOQUEADO,Detección de bordes no cerrados y umbral adaptativo
+DS-04,DS04_residuos_bolsas_cono.jpg,Residuos y Obstáculos Móviles,Bolsas de basura y cono vial,Soleado con colores vivos,0.76,42,BLOQUEADO,Segmentación en espacio HSV por alta saturación
+DS-05,DS05_sombras_arboles_ramaje.jpg,Desafío de Iluminación y Sombras,Sombra densa de copa arbórea,Sol lateral de alto contraste,1.25,69,PRECAUCIÓN,Normalización por CLAHE para evitar falsas alarmas
+DS-06,DS06_acera_adoquinada_despejada.jpg,Acera Despejada (Control),Adoquín peatonal en buen estado,Luz solar matutina,1.8,100,ACCESIBLE,Textura periódica sin activar detector
+DS-07,DS07_rampa_accesible_esquina.jpg,Acera Despejada (Control),Rampa de vado peatonal continua,Luz de mediodía,1.6,89,ACCESIBLE,Detección de pendiente sin confundir con desnivel
+DS-08,DS08_paseo_parque_amplio.jpg,Acera Despejada (Control),Paseo peatonal ancho con jardineras laterales,Luz cenital,2.2,100,ACCESIBLE,Reconocimiento de bordes de confinamiento
+DS-09,DS09_postes_senales_transito.jpg,Obstáculo Vertical Fijo,Señal vertical de tránsito en franja transitable,Luz diurna,0.95,53,PRECAUCIÓN,Extracción de contorno delgado vertical
+DS-10,DS10_bolardos_antivehiculo.jpg,Obstáculo Vertical Fijo,Bolardos de hormigón espaciados,Luz de tarde,0.85,47,BLOQUEADO,Estimación de distancia entre elementos
+DS-11,DS11_armario_electrico_telecom.jpg,Obstáculo Vertical Fijo,Gabinete metálico de telecomunicaciones,Sombra lateral,0.65,36,BLOQUEADO,Detección de caja volumétrica opaca
+DS-12,DS12_baldosas_levantadas_raices.jpg,Desniveles y Deterioro,Baldosas fracturadas por raíces de árbol,Sol y sombra combinados,0.7,39,BLOQUEADO,Gradiente de textura rugosa y altura
+DS-13,DS13_rejilla_alcantarilla_danada.jpg,Desniveles y Deterioro,Rejilla de sumidero desfondada,Luz difusa nublada,0.8,44,BLOQUEADO,Patrón geométrico roto en piso
+DS-14,DS14_zanja_corte_servicios.jpg,Desniveles y Deterioro,Zanja longitudinal por obras de tubería,Luz solar cenital,0.5,28,BLOQUEADO,Línea continua transversal obstructiva
+DS-15,DS15_escombros_construccion.jpg,Residuos y Obstáculos Móviles,Pila de arena y ladrillos de obra civil,Luz matutina directa,0.75,42,BLOQUEADO,Segmentación de textura irregular acumulada
+DS-16,DS16_cajas_carton_comercio.jpg,Residuos y Obstáculos Móviles,Cajas de cartón de descarga comercial,Luz de tarde,0.88,49,PRECAUCIÓN,Forma ortogonal y color ocre diferenciable
+DS-17,DS17_vehiculo_invadiendo_acera.jpg,Residuos y Obstáculos Móviles,Capó/parachoques de automóvil sobre acera,Luz diurna,0.4,22,BLOQUEADO,Reflexión metálica y oclusión masiva
+DS-18,DS18_sombra_fachada_edificio.jpg,Desafío de Iluminación y Sombras,Transición violenta de sol a sombra de rascacielos,Alto contraste dinámico,1.8,100,ACCESIBLE,Ecualización local CLAHE y filtro bilateral
+DS-19,DS19_pavimento_humedo_lluvia.jpg,Desafío de Iluminación y Sombras,Charcos y brillos especulares por lluvia reciente,Suelo reflectivo,1.4,78,ACCESIBLE,Filtrado de reflejos sin considerarlos objetos
+DS-20,DS20_vegetacion_invasiva_matorral.jpg,Residuos y Obstáculos Móviles,Ramas y matorrales sobresaliendo de cerca,Luz de tarde,0.9,50,PRECAUCIÓN,Segmentación en espacio HSV canal verde
