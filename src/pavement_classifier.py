@@ -2,7 +2,7 @@
 Módulo de Clasificación de Pavimento Peatonal y Carga del Modelo Calibrado.
 Permite clasificar dinámicamente cualquier acera en uno de los 4 perfiles estadísticos entrenados
 (Luz Día Neutro, Sodio Nocturno, Penumbra/Asfalto, Farolas Cálidas) y recuperar
-los hiperparámetros óptimos calibrados con el dataset de 37 imágenes reales.
+los hiperparámetros óptimos calibrados con las imágenes disponibles del dataset real.
 """
 
 import os
@@ -33,7 +33,7 @@ def standardize_image(image_bgr: np.ndarray, max_dim: int = 1280) -> Tuple[np.nd
 
 class PavementClassifier:
     """
-    Clasificador estadístico de superficie peatonal entrenado sobre el dataset de 37 imágenes urbanas.
+    Clasificador estadístico de superficie peatonal entrenado sobre el dataset urbano disponible.
     """
     def __init__(self, model_path: str = DEFAULT_MODEL_PATH):
         self.model_path = model_path

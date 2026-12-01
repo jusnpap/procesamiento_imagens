@@ -1,6 +1,6 @@
 """
-Entrenamiento y Calibración del Modelo de Pavimento Peatonal (RutaAccesible).
-Dataset: 37 imágenes del mundo real (Pexels y WhatsApp).
+Entrenamiento y calibración del modelo de pavimento peatonal (RutaAccesible).
+Dataset: imágenes reales disponibles (Pexels y WhatsApp).
 Procesamiento Digital de Imágenes | Detección de Obstáculos en Aceras.
 
 Calcula perfiles estadísticos cromáticos en espacios CIE L*a*b* y HSV,
@@ -238,7 +238,7 @@ def train_pavement_clusters(dataset_dir: str, num_clusters: int = 4) -> Dict[str
 
     # Guardar modelo completo
     trained_model = {
-        "dataset_name": "Dataset Real 37 Aceras Urbanas",
+        "dataset_name": f"Dataset Real {len(dataset_samples)} Aceras Urbanas",
         "total_images": len(dataset_samples),
         "trained_date": time.strftime("%Y-%m-%d %H:%M:%S"),
         "features_used": ["L_mean", "a_mean", "b_mean", "S_mean"],

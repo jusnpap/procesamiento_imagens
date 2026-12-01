@@ -131,6 +131,12 @@ st.title("RutaAccesible")
 st.caption("Análisis de obstáculos y ancho libre de paso en aceras.")
 
 # ----------------- BARRA LATERAL (CONFIGURACIÓN) -----------------
+dataset_dir = os.path.join("data", "dataset_37_aceras")
+dataset_photo_files = sorted(
+    filename for filename in os.listdir(dataset_dir)
+    if filename.lower().endswith((".jpg", ".jpeg", ".png"))
+) if os.path.isdir(dataset_dir) else []
+
 with st.sidebar:
     st.header("Configuración del análisis")
 
@@ -138,7 +144,7 @@ with st.sidebar:
     source_choice = st.radio(
         "Origen de la imagen:",
         [
-            "Dataset Calibrado (37 Fotografías Reales)",
+            f"Dataset Calibrado ({len(dataset_photo_files)} Fotografías Reales)",
             "Dataset de Prueba Sintético (5 Casos)",
             "Subir Imagen Propia"
         ],
@@ -149,29 +155,34 @@ with st.sidebar:
     image_name = ""
     image_is_standardized = False
 
-    if source_choice == "Dataset Calibrado (37 Fotografías Reales)":
-        dataset_dir = "data/dataset_37_aceras"
+    if source_choice.startswith("Dataset Calibrado"):
         cat_csv = os.path.join(dataset_dir, "catalogo_calibrado.csv")
         if os.path.exists(cat_csv):
             df_cat = pd.read_csv(cat_csv)
             dataset_options = {}
             for _, r in df_cat.iterrows():
-                label = f"{int(r['id']):02d}. {str(r['filename'])[:26]} ({str(r['profile_name'])[:22]})"
-                dataset_options[label] = os.path.join(dataset_dir, str(r['filename']))
-            selected_ds = st.selectbox("Seleccione fotografía del dataset:", list(dataset_options.keys()), index=1)
-            sample_path = dataset_options[selected_ds]
-            if os.path.exists(sample_path):
+                filename = str(r["filename"])
+                sample_path = os.path.join(dataset_dir, filename)
+                if os.path.isfile(sample_path):
+                    label = f"{int(r['id']):02d}. {filename[:26]} ({str(r['profile_name'])[:22]})"
+                    dataset_options[label] = sample_path
+            if dataset_options:
+                selected_ds = st.selectbox("Seleccione fotografía del dataset:", list(dataset_options.keys()), index=min(1, len(dataset_options) - 1))
+                sample_path = dataset_options[selected_ds]
                 image_bgr = load_dataset_image(sample_path, os.stat(sample_path).st_mtime_ns)
                 image_is_standardized = image_bgr is not None
                 image_name = selected_ds
+            else:
+                st.warning("El catálogo no contiene fotos disponibles. Regenera el catálogo del dataset.")
         else:
-            files_ds = sorted([f for f in os.listdir(dataset_dir) if f.lower().endswith(('.jpg', '.jpeg', '.png'))])
-            selected_file = st.selectbox("Seleccione fotografía:", files_ds, index=0)
-            sample_path = os.path.join(dataset_dir, selected_file)
-            if os.path.exists(sample_path):
+            if dataset_photo_files:
+                selected_file = st.selectbox("Seleccione fotografía:", dataset_photo_files, index=0)
+                sample_path = os.path.join(dataset_dir, selected_file)
                 image_bgr = load_dataset_image(sample_path, os.stat(sample_path).st_mtime_ns)
                 image_is_standardized = image_bgr is not None
                 image_name = selected_file
+            else:
+                st.warning("No hay fotos en el dataset calibrado.")
 
     elif source_choice == "Dataset de Prueba Sintético (5 Casos)":
         sample_files = {
@@ -553,7 +564,7 @@ with tab1:
                 st.image(cv2.cvtColor(semantic_image, cv2.COLOR_BGR2RGB), use_container_width=True)
                 st.caption("Las cajas y su confianza son estimaciones de la IA; revísalas visualmente. La máscara PDI es un análisis separado.")
 
-    # Perfil Estadístico del Pavimento (Calibrado con 37 Imágenes Reales)
+    # Perfil Estadístico del Pavimento calibrado con las imágenes disponibles.
     classifier = PavementClassifier()
     pavement_prof = res_color.get("pavement_profile", {})
     mean_lab = pavement_prof.get("mean_lab", [128, 128, 128])
@@ -695,9 +706,9 @@ with tab2:
         st.markdown("**Mapa de Discrepancia**")
         st.image(cv2.cvtColor(comparison["discrepancy_map"], cv2.COLOR_BGR2RGB), use_container_width=True)
 
-    # Benchmark Global del Dataset de 37 Imágenes Reales
+    # Benchmark global del dataset calibrado actual.
     st.markdown("---")
-    st.markdown("#### 📊 Benchmark Global del Dataset Calibrado (37 Imágenes Reales)")
+    st.markdown("#### 📊 Benchmark Global del Dataset Calibrado")
     cat_csv_path = "data/dataset_37_aceras/catalogo_calibrado.csv"
     if os.path.exists(cat_csv_path):
         df_bench = pd.read_csv(cat_csv_path)
@@ -711,7 +722,7 @@ with tab2:
         with col_b4:
             st.metric("Clusters Cromáticos", "4 Perfiles")
 
-        with st.expander("Ver Catálogo Completo de Métricas del Dataset (37 Fotografías)"):
+        with st.expander(f"Ver Catálogo Completo de Métricas del Dataset ({len(df_bench)} Fotografías)"):
             st.dataframe(df_bench[[
                 "id", "filename", "profile_name", "confidence_pct",
                 "m1_obs", "m2_obs", "m1_meters", "m2_meters", "ens_meters", "ens_status", "latency_ms"

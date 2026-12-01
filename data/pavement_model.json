@@ -1,7 +1,7 @@
 {
-  "dataset_name": "Dataset Real 37 Aceras Urbanas",
-  "total_images": 37,
-  "trained_date": "2026-11-05 22:07:17",
+  "dataset_name": "Dataset Real 19 Aceras Urbanas",
+  "total_images": 19,
+  "trained_date": "2026-12-01 14:45:17",
   "features_used": [
     "L_mean",
     "a_mean",
@@ -10,99 +10,42 @@
   ],
   "normalization": {
     "mean": [
-      81.441,
-      133.9363,
-      141.5284,
-      92.8642
+      77.915,
+      133.9998,
+      143.1939,
+      101.1862
     ],
     "std": [
-      43.0224,
-      9.9869,
-      16.7112,
-      69.897
+      47.5171,
+      10.9286,
+      18.718,
+      66.3828
     ]
   },
   "clusters": [
     {
       "cluster_id": 0,
-      "profile_code": "DARK_SHADOW_ASPHALT",
-      "profile_name": "Pavimento en Penumbra / Asfalto Oscuro",
-      "description": "Pavimento con baja luminancia, aceras en sombra profunda, atardecer o asfalto bituminoso.",
-      "count": 17,
-      "centroid_denorm": {
-        "L_mean": 47.88,
-        "a_mean": 128.52,
-        "b_mean": 131.29,
-        "S_mean": 56.61
-      },
-      "centroid_norm": [
-        -0.78,
-        -0.5428,
-        -0.6128,
-        -0.5187
-      ],
-      "std_denorm": {
-        "L_std": 12.41,
-        "a_std": 3.15,
-        "b_std": 4.61,
-        "S_std": 33.19
-      },
-      "calibrated_params": {
-        "lab_tol_l": 35,
-        "lab_tol_a": 15,
-        "lab_tol_b": 18,
-        "sat_mode": "low_sat_obstacle",
-        "sat_param": 50,
-        "canny_low": 25,
-        "canny_high": 85,
-        "morph_ksize": 5,
-        "morph_iters": 2,
-        "min_contour_area": 300,
-        "filter_flush_covers": true
-      },
-      "sample_files": [
-        "pexels-236636281-29714354.jpg",
-        "pexels-alan-kabes-364775148-36499966.jpg",
-        "pexels-alexis-mejia-422907706-15517768.jpg",
-        "pexels-gasparzaldo-8444109.jpg",
-        "pexels-igormelnikoff-6150457.jpg",
-        "pexels-introspectivedsgn-12655010.jpg",
-        "pexels-introspectivedsgn-12689735.jpg",
-        "pexels-introspectivedsgn-8363082.jpg",
-        "pexels-introspectivedsgn-9195135.jpg",
-        "pexels-introspectivedsgn-9538592.jpg",
-        "pexels-jimmy-liao-3615017-35398732.jpg",
-        "pexels-john-one-922896241-30641513.jpg",
-        "pexels-marco-f-2149532639-40327784.jpg",
-        "pexels-pnw-prod-7062205.jpg",
-        "pexels-stasm4m-15845619.jpg",
-        "pexels-theshuttervision-9370029.jpg",
-        "pexels-zeeshaanshabbir-9824728.jpg"
-      ]
-    },
-    {
-      "cluster_id": 1,
       "profile_code": "NIGHT_SODIUM_HIGH",
       "profile_name": "Iluminación Nocturna Intensa (Sodio Cálido)",
       "description": "Pavimento con fuerte dominante amarillo/ámbar de lámparas de vapor de sodio nocturnas.",
-      "count": 3,
+      "count": 1,
       "centroid_denorm": {
-        "L_mean": 146.09,
-        "a_mean": 160.42,
-        "b_mean": 184.57,
-        "S_mean": 219.89
+        "L_mean": 142.35,
+        "a_mean": 162.92,
+        "b_mean": 191.19,
+        "S_mean": 251.38
       },
       "centroid_norm": [
-        1.5027,
-        2.6517,
-        2.5758,
-        1.8174
+        1.3561,
+        2.646,
+        2.5644,
+        2.2625
       ],
       "std_denorm": {
-        "L_std": 9.33,
-        "a_std": 1.85,
-        "b_std": 4.8,
-        "S_std": 22.88
+        "L_std": 10.0,
+        "a_std": 5.0,
+        "b_std": 5.0,
+        "S_std": 15.0
       },
       "calibrated_params": {
         "lab_tol_l": 50,
@@ -118,86 +61,37 @@
         "filter_flush_covers": true
       },
       "sample_files": [
-        "WhatsApp Image 2026-11-05 at 5.26.35 PM (1).jpeg",
-        "WhatsApp Image 2026-11-05 at 5.26.35 PM.jpeg",
-        "pexels-ahmet-ciftci-1413580052-31215988.jpg"
+        "WhatsApp Image 2026-11-05 at 5.26.35 PM (1).jpeg"
       ]
     },
     {
-      "cluster_id": 2,
-      "profile_code": "DAYLIGHT_NEUTRAL_CONCRETE",
-      "profile_name": "Concreto Neutro Estándar (Luz Día)",
-      "description": "Acera de hormigón/cemento bajo iluminación natural diurna con alta reflectancia.",
-      "count": 7,
-      "centroid_denorm": {
-        "L_mean": 131.02,
-        "a_mean": 128.31,
-        "b_mean": 133.21,
-        "S_mean": 28.96
-      },
-      "centroid_norm": [
-        1.1525,
-        -0.5635,
-        -0.4975,
-        -0.9142
-      ],
-      "std_denorm": {
-        "L_std": 31.86,
-        "a_std": 1.18,
-        "b_std": 3.77,
-        "S_std": 19.7
-      },
-      "calibrated_params": {
-        "lab_tol_l": 51,
-        "lab_tol_a": 15,
-        "lab_tol_b": 15,
-        "sat_mode": "low_sat_obstacle",
-        "sat_param": 60,
-        "canny_low": 35,
-        "canny_high": 115,
-        "morph_ksize": 5,
-        "morph_iters": 2,
-        "min_contour_area": 300,
-        "filter_flush_covers": true
-      },
-      "sample_files": [
-        "WhatsApp Image 2026-11-05 at 6.03.51 PM (1).jpeg",
-        "WhatsApp Image 2026-11-05 at 6.03.51 PM (2).jpeg",
-        "WhatsApp Image 2026-11-05 at 6.03.51 PM (3).jpeg",
-        "WhatsApp Image 2026-11-05 at 6.03.51 PM (4).jpeg",
-        "WhatsApp Image 2026-11-05 at 6.03.51 PM.jpeg",
-        "pexels-chris-f-38966-10360923.jpg",
-        "pexels-introspectivedsgn-12654948.jpg"
-      ]
-    },
-    {
-      "cluster_id": 3,
+      "cluster_id": 1,
       "profile_code": "WARM_URBAN_LIGHT",
       "profile_name": "Iluminación Cálida Moderada / Farolas Urbanas",
       "description": "Pavimento bajo alumbrado público mixto o adoquines con tonalidades ocres.",
-      "count": 10,
+      "count": 4,
       "centroid_denorm": {
-        "L_mean": 84.39,
-        "a_mean": 139.15,
-        "b_mean": 151.85,
-        "S_mean": 161.12
+        "L_mean": 84.23,
+        "a_mean": 137.71,
+        "b_mean": 154.4,
+        "S_mean": 166.26
       },
       "centroid_norm": [
-        0.0684,
-        0.5216,
-        0.6174,
-        0.9766
+        0.1328,
+        0.3393,
+        0.5985,
+        0.9803
       ],
       "std_denorm": {
-        "L_std": 30.85,
-        "a_std": 6.37,
-        "b_std": 9.56,
-        "S_std": 34.39
+        "L_std": 38.28,
+        "a_std": 8.55,
+        "b_std": 13.12,
+        "S_std": 20.07
       },
       "calibrated_params": {
-        "lab_tol_l": 62,
+        "lab_tol_l": 77,
         "lab_tol_a": 20,
-        "lab_tol_b": 22,
+        "lab_tol_b": 24,
         "sat_mode": "sat_diff",
         "sat_param": 65,
         "canny_low": 30,
@@ -209,15 +103,103 @@
       },
       "sample_files": [
         "pexels-baro-405354470-36182773.jpg",
-        "pexels-bekirdonmeez-11534563.jpg",
         "pexels-billy-van-tran-246994057-12582581.jpg",
         "pexels-evrim-kantar-2163503482-39265397.jpg",
-        "pexels-francogarciafilms-18161452.jpg",
-        "pexels-introspectivedsgn-12534775.jpg",
-        "pexels-introspectivedsgn-13583312.jpg",
-        "pexels-introspectivedsgn-5736538.jpg",
-        "pexels-introspectivedsgn-8919471.jpg",
         "pexels-jackson-tahmoush-172085288-11787098.jpg"
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "profile_code": "DARK_SHADOW_ASPHALT",
+      "profile_name": "Pavimento en Penumbra / Asfalto Oscuro",
+      "description": "Pavimento con baja luminancia, aceras en sombra profunda, atardecer o asfalto bituminoso.",
+      "count": 13,
+      "centroid_denorm": {
+        "L_mean": 64.79,
+        "a_mean": 128.75,
+        "b_mean": 133.03,
+        "S_mean": 62.19
+      },
+      "centroid_norm": [
+        -0.2763,
+        -0.4805,
+        -0.5433,
+        -0.5875
+      ],
+      "std_denorm": {
+        "L_std": 42.9,
+        "a_std": 3.12,
+        "b_std": 4.53,
+        "S_std": 32.26
+      },
+      "calibrated_params": {
+        "lab_tol_l": 77,
+        "lab_tol_a": 15,
+        "lab_tol_b": 18,
+        "sat_mode": "low_sat_obstacle",
+        "sat_param": 50,
+        "canny_low": 25,
+        "canny_high": 85,
+        "morph_ksize": 5,
+        "morph_iters": 2,
+        "min_contour_area": 300,
+        "filter_flush_covers": true
+      },
+      "sample_files": [
+        "pexels-236636281-29714354.jpg",
+        "pexels-alan-kabes-364775148-36499966.jpg",
+        "pexels-alexis-mejia-422907706-15517768.jpg",
+        "pexels-chris-f-38966-10360923.jpg",
+        "pexels-gasparzaldo-8444109.jpg",
+        "pexels-introspectivedsgn-12654948.jpg",
+        "pexels-introspectivedsgn-12689735.jpg",
+        "pexels-introspectivedsgn-8363082.jpg",
+        "pexels-introspectivedsgn-9195135.jpg",
+        "pexels-jimmy-liao-3615017-35398732.jpg",
+        "pexels-john-one-922896241-30641513.jpg",
+        "pexels-theshuttervision-9370029.jpg",
+        "pexels-zeeshaanshabbir-9824728.jpg"
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "profile_code": "NIGHT_SODIUM_HIGH",
+      "profile_name": "Iluminación Nocturna Intensa (Sodio Cálido)",
+      "description": "Pavimento con fuerte dominante amarillo/ámbar de lámparas de vapor de sodio nocturnas.",
+      "count": 1,
+      "centroid_denorm": {
+        "L_mean": 158.92,
+        "a_mean": 158.51,
+        "b_mean": 182.58,
+        "S_mean": 197.7
+      },
+      "centroid_norm": [
+        1.7047,
+        2.2431,
+        2.1041,
+        1.4538
+      ],
+      "std_denorm": {
+        "L_std": 10.0,
+        "a_std": 5.0,
+        "b_std": 5.0,
+        "S_std": 15.0
+      },
+      "calibrated_params": {
+        "lab_tol_l": 50,
+        "lab_tol_a": 24,
+        "lab_tol_b": 28,
+        "sat_mode": "sat_diff",
+        "sat_param": 75,
+        "canny_low": 25,
+        "canny_high": 90,
+        "morph_ksize": 5,
+        "morph_iters": 2,
+        "min_contour_area": 300,
+        "filter_flush_covers": true
+      },
+      "sample_files": [
+        "WhatsApp Image 2026-11-05 at 5.26.35 PM.jpeg"
       ]
     }
   ],
@@ -276,136 +258,6 @@
     },
     {
       "box": [
-        247,
-        1024,
-        94,
-        153
-      ],
-      "L_mean": 107.90752329300514,
-      "a_mean": 128.00903907662357,
-      "b_mean": 131.75545821165346,
-      "L_std": 20.172560753187664,
-      "a_std": 0.772602446540371,
-      "b_std": 1.312704057824619,
-      "H_mean": 24.21659018217216,
-      "S_mean": 23.783270755110554,
-      "V_mean": 102.88763732443331,
-      "H_std": 21.56575505837598,
-      "S_std": 8.035951476170393,
-      "V_std": 18.84064732936476,
-      "grad_med": 23.194827009486403,
-      "grad_std": 97.95090066830602,
-      "id": 3,
-      "filename": "WhatsApp Image 2026-11-05 at 6.03.51 PM (1).jpeg",
-      "orig_w": 589,
-      "orig_h": 1280
-    },
-    {
-      "box": [
-        247,
-        1024,
-        94,
-        153
-      ],
-      "L_mean": 139.4881101376721,
-      "a_mean": 126.93345848977889,
-      "b_mean": 128.81365595883744,
-      "L_std": 35.38519727995116,
-      "a_std": 0.9548753532546252,
-      "b_std": 1.4965449006050935,
-      "H_mean": 54.602350159922125,
-      "S_mean": 7.6457377277152,
-      "V_mean": 132.5631344736476,
-      "H_std": 27.16045335982847,
-      "S_std": 3.65407282462602,
-      "V_std": 36.201857413349444,
-      "grad_med": 25.495097567963924,
-      "grad_std": 95.47348451727271,
-      "id": 4,
-      "filename": "WhatsApp Image 2026-11-05 at 6.03.51 PM (2).jpeg",
-      "orig_w": 589,
-      "orig_h": 1280
-    },
-    {
-      "box": [
-        247,
-        1024,
-        94,
-        153
-      ],
-      "L_mean": 107.90752329300514,
-      "a_mean": 128.00903907662357,
-      "b_mean": 131.75545821165346,
-      "L_std": 20.172560753187664,
-      "a_std": 0.772602446540371,
-      "b_std": 1.312704057824619,
-      "H_mean": 24.21659018217216,
-      "S_mean": 23.783270755110554,
-      "V_mean": 102.88763732443331,
-      "H_std": 21.56575505837598,
-      "S_std": 8.035951476170393,
-      "V_std": 18.84064732936476,
-      "grad_med": 23.194827009486403,
-      "grad_std": 97.95090066830602,
-      "id": 5,
-      "filename": "WhatsApp Image 2026-11-05 at 6.03.51 PM (3).jpeg",
-      "orig_w": 589,
-      "orig_h": 1280
-    },
-    {
-      "box": [
-        247,
-        1024,
-        94,
-        153
-      ],
-      "L_mean": 139.4881101376721,
-      "a_mean": 126.93345848977889,
-      "b_mean": 128.81365595883744,
-      "L_std": 35.38519727995116,
-      "a_std": 0.9548753532546252,
-      "b_std": 1.4965449006050935,
-      "H_mean": 54.602350159922125,
-      "S_mean": 7.6457377277152,
-      "V_mean": 132.5631344736476,
-      "H_std": 27.16045335982847,
-      "S_std": 3.65407282462602,
-      "V_std": 36.201857413349444,
-      "grad_med": 25.495097567963924,
-      "grad_std": 95.47348451727271,
-      "id": 6,
-      "filename": "WhatsApp Image 2026-11-05 at 6.03.51 PM (4).jpeg",
-      "orig_w": 589,
-      "orig_h": 1280
-    },
-    {
-      "box": [
-        247,
-        1024,
-        94,
-        153
-      ],
-      "L_mean": 125.45188429981921,
-      "a_mean": 128.91239048811013,
-      "b_mean": 136.98658044778196,
-      "L_std": 44.11340347026571,
-      "a_std": 3.2215466280365384,
-      "b_std": 14.752032850841069,
-      "H_mean": 39.42685301070783,
-      "S_mean": 42.344527882074814,
-      "V_mean": 125.99652343206786,
-      "H_std": 37.513773069242966,
-      "S_std": 51.59804469287119,
-      "V_std": 49.13029160511303,
-      "grad_med": 25.495097567963924,
-      "grad_std": 107.01583984711725,
-      "id": 7,
-      "filename": "WhatsApp Image 2026-11-05 at 6.03.51 PM.jpeg",
-      "orig_w": 589,
-      "orig_h": 1280
-    },
-    {
-      "box": [
         358,
         1024,
         136,
@@ -425,36 +277,10 @@
       "V_std": 6.154509108534916,
       "grad_med": 18.384776310850235,
       "grad_std": 74.47488433394162,
-      "id": 8,
+      "id": 3,
       "filename": "pexels-236636281-29714354.jpg",
       "orig_w": 4000,
       "orig_h": 6000
-    },
-    {
-      "box": [
-        158,
-        1024,
-        115,
-        153
-      ],
-      "L_mean": 137.00824097755043,
-      "a_mean": 159.82409775504405,
-      "b_mean": 179.94532537652742,
-      "L_std": 15.415115689008049,
-      "a_std": 2.09377462010845,
-      "b_std": 3.413639650612665,
-      "H_mean": 12.953282182438192,
-      "S_mean": 210.60363739698778,
-      "V_mean": 195.58755328218243,
-      "H_std": 0.5403627734300587,
-      "S_std": 13.223386774341675,
-      "V_std": 20.0796621416584,
-      "grad_med": 28.600699292150182,
-      "grad_std": 59.962481431174794,
-      "id": 9,
-      "filename": "pexels-ahmet-ciftci-1413580052-31215988.jpg",
-      "orig_w": 3512,
-      "orig_h": 6240
     },
     {
       "box": [
@@ -477,7 +303,7 @@
       "V_std": 31.11590818312246,
       "grad_med": 19.026297590440446,
       "grad_std": 56.13300911583332,
-      "id": 10,
+      "id": 4,
       "filename": "pexels-alan-kabes-364775148-36499966.jpg",
       "orig_w": 3802,
       "orig_h": 5704
@@ -503,7 +329,7 @@
       "V_std": 10.905949840389864,
       "grad_med": 15.033296378372908,
       "grad_std": 64.42894136157791,
-      "id": 11,
+      "id": 5,
       "filename": "pexels-alexis-mejia-422907706-15517768.jpg",
       "orig_w": 4000,
       "orig_h": 6000
@@ -529,36 +355,10 @@
       "V_std": 25.504559751860853,
       "grad_med": 10.295630140987,
       "grad_std": 62.428746857752216,
-      "id": 12,
+      "id": 6,
       "filename": "pexels-baro-405354470-36182773.jpg",
       "orig_w": 2731,
       "orig_h": 4096
-    },
-    {
-      "box": [
-        622,
-        1024,
-        160,
-        153
-      ],
-      "L_mean": 43.42177287581699,
-      "a_mean": 145.68892973856208,
-      "b_mean": 149.428227124183,
-      "L_std": 28.69893461153845,
-      "a_std": 8.28844823723579,
-      "b_std": 13.14774001905005,
-      "H_mean": 9.810334967320262,
-      "S_mean": 233.3641339869281,
-      "V_mean": 72.46801470588235,
-      "H_std": 6.940975430044343,
-      "S_std": 19.911678050315967,
-      "V_std": 37.02096371947521,
-      "grad_med": 10.198039027185569,
-      "grad_std": 72.33224470861035,
-      "id": 13,
-      "filename": "pexels-bekirdonmeez-11534563.jpg",
-      "orig_w": 2700,
-      "orig_h": 3445
     },
     {
       "box": [
@@ -581,7 +381,7 @@
       "V_std": 32.68694971094674,
       "grad_med": 25.298221281347036,
       "grad_std": 59.83611268183086,
-      "id": 14,
+      "id": 7,
       "filename": "pexels-billy-van-tran-246994057-12582581.jpg",
       "orig_w": 4480,
       "orig_h": 6720
@@ -607,7 +407,7 @@
       "V_std": 20.950519825822592,
       "grad_med": 5.830951894845301,
       "grad_std": 35.90603004618515,
-      "id": 15,
+      "id": 8,
       "filename": "pexels-chris-f-38966-10360923.jpg",
       "orig_w": 3650,
       "orig_h": 5509
@@ -633,35 +433,9 @@
       "V_std": 19.919578376594195,
       "grad_med": 22.80350850198276,
       "grad_std": 82.72012914236785,
-      "id": 16,
+      "id": 9,
       "filename": "pexels-evrim-kantar-2163503482-39265397.jpg",
       "orig_w": 4000,
-      "orig_h": 6000
-    },
-    {
-      "box": [
-        446,
-        1024,
-        115,
-        153
-      ],
-      "L_mean": 70.99624893435634,
-      "a_mean": 133.49877806194942,
-      "b_mean": 152.08246660983235,
-      "L_std": 19.67094720192601,
-      "a_std": 4.11128738096251,
-      "b_std": 6.606305344227817,
-      "H_mean": 18.61705029838022,
-      "S_mean": 168.06246092639955,
-      "V_mean": 84.5584541062802,
-      "H_std": 1.7930383026232681,
-      "S_std": 18.605383441522413,
-      "V_std": 25.766669622292426,
-      "grad_med": 12.165525060596439,
-      "grad_std": 62.384119547092844,
-      "id": 17,
-      "filename": "pexels-francogarciafilms-18161452.jpg",
-      "orig_w": 3374,
       "orig_h": 6000
     },
     {
@@ -685,62 +459,10 @@
       "V_std": 6.5239896764833265,
       "grad_med": 15.811388300841896,
       "grad_std": 32.0295193236907,
-      "id": 18,
+      "id": 10,
       "filename": "pexels-gasparzaldo-8444109.jpg",
       "orig_w": 3187,
       "orig_h": 4781
-    },
-    {
-      "box": [
-        211,
-        1024,
-        153,
-        153
-      ],
-      "L_mean": 34.14131317014824,
-      "a_mean": 130.04118074244948,
-      "b_mean": 125.34144986970823,
-      "L_std": 10.837205483195369,
-      "a_std": 1.6466736473091705,
-      "b_std": 1.6353953562836352,
-      "H_mean": 130.46631637404417,
-      "S_mean": 41.223546499209704,
-      "V_mean": 39.24452133794694,
-      "H_std": 26.819512378103127,
-      "S_std": 17.17157934800587,
-      "V_std": 9.227208205169898,
-      "grad_med": 24.73863375370596,
-      "grad_std": 106.76597708452582,
-      "id": 19,
-      "filename": "pexels-igormelnikoff-6150457.jpg",
-      "orig_w": 2555,
-      "orig_h": 3406
-    },
-    {
-      "box": [
-        358,
-        1024,
-        136,
-        153
-      ],
-      "L_mean": 78.72356785851595,
-      "a_mean": 144.40840061514803,
-      "b_mean": 150.0664648212226,
-      "L_std": 11.974481795050853,
-      "a_std": 3.024358145786882,
-      "b_std": 4.970786819486449,
-      "H_mean": 10.3669261822376,
-      "S_mean": 159.83415032679738,
-      "V_mean": 105.20453671664744,
-      "H_std": 0.9744801796158007,
-      "S_std": 15.534555268198377,
-      "V_std": 16.49803894147881,
-      "grad_med": 16.97056274847714,
-      "grad_std": 68.51368347880761,
-      "id": 20,
-      "filename": "pexels-introspectivedsgn-12534775.jpg",
-      "orig_w": 3648,
-      "orig_h": 5472
     },
     {
       "box": [
@@ -763,34 +485,8 @@
       "V_std": 12.462357942704706,
       "grad_med": 14.142135623730951,
       "grad_std": 68.41001156921564,
-      "id": 21,
+      "id": 11,
       "filename": "pexels-introspectivedsgn-12654948.jpg",
-      "orig_w": 3648,
-      "orig_h": 5472
-    },
-    {
-      "box": [
-        529,
-        1024,
-        136,
-        153
-      ],
-      "L_mean": 34.80334486735871,
-      "a_mean": 129.40537293348712,
-      "b_mean": 127.26989619377163,
-      "L_std": 3.894843291771653,
-      "a_std": 1.3733484945096934,
-      "b_std": 1.650997027532263,
-      "H_mean": 132.370338331411,
-      "S_mean": 24.637735486351403,
-      "V_mean": 37.68944636678201,
-      "H_std": 47.43522575761762,
-      "S_std": 13.840038900362394,
-      "V_std": 4.965989685590098,
-      "grad_med": 10.0,
-      "grad_std": 74.57086067934671,
-      "id": 22,
-      "filename": "pexels-introspectivedsgn-12655010.jpg",
       "orig_w": 3648,
       "orig_h": 5472
     },
@@ -815,62 +511,10 @@
       "V_std": 8.281122518800533,
       "grad_med": 9.486832980505138,
       "grad_std": 63.84010112689338,
-      "id": 23,
+      "id": 12,
       "filename": "pexels-introspectivedsgn-12689735.jpg",
       "orig_w": 3648,
       "orig_h": 5472
-    },
-    {
-      "box": [
-        529,
-        1024,
-        136,
-        153
-      ],
-      "L_mean": 100.97645136485967,
-      "a_mean": 140.00307574009997,
-      "b_mean": 154.17387543252596,
-      "L_std": 5.5144704140090175,
-      "a_std": 1.1437400277545597,
-      "b_std": 1.3522468857424947,
-      "H_mean": 14.12019415609381,
-      "S_mean": 150.0299884659746,
-      "V_mean": 123.6696462898885,
-      "H_std": 0.6487053625680963,
-      "S_std": 4.019364454594745,
-      "V_std": 6.848111669570257,
-      "grad_med": 14.142135623730951,
-      "grad_std": 76.97643048972171,
-      "id": 24,
-      "filename": "pexels-introspectivedsgn-13583312.jpg",
-      "orig_w": 3831,
-      "orig_h": 5747
-    },
-    {
-      "box": [
-        538,
-        682,
-        204,
-        102
-      ],
-      "L_mean": 90.27042483660131,
-      "a_mean": 137.7112648981161,
-      "b_mean": 138.97323144944252,
-      "L_std": 26.572365448142733,
-      "a_std": 2.9532210852471077,
-      "b_std": 2.73633132627079,
-      "H_mean": 8.753123798539024,
-      "S_mean": 96.20977508650519,
-      "V_mean": 104.38139177239523,
-      "H_std": 1.719502715405661,
-      "S_std": 26.852527156917258,
-      "V_std": 24.18590221513188,
-      "grad_med": 27.313000567495326,
-      "grad_std": 65.28586635347683,
-      "id": 25,
-      "filename": "pexels-introspectivedsgn-5736538.jpg",
-      "orig_w": 5472,
-      "orig_h": 3648
     },
     {
       "box": [
@@ -893,34 +537,8 @@
       "V_std": 10.883641398901316,
       "grad_med": 6.324555320336759,
       "grad_std": 65.58772066129902,
-      "id": 26,
+      "id": 13,
       "filename": "pexels-introspectivedsgn-8363082.jpg",
-      "orig_w": 3648,
-      "orig_h": 5472
-    },
-    {
-      "box": [
-        358,
-        1024,
-        136,
-        153
-      ],
-      "L_mean": 122.56156286043829,
-      "a_mean": 139.31617647058823,
-      "b_mean": 156.14508842752787,
-      "L_std": 8.910559728863827,
-      "a_std": 0.948776377637891,
-      "b_std": 1.5509261355699255,
-      "H_mean": 14.812716262975778,
-      "S_mean": 138.68613033448673,
-      "V_mean": 146.25980392156862,
-      "H_std": 0.5354213773895489,
-      "S_std": 7.619233933985617,
-      "V_std": 10.160173158377491,
-      "grad_med": 21.213203435596427,
-      "grad_std": 73.33631581380523,
-      "id": 27,
-      "filename": "pexels-introspectivedsgn-8919471.jpg",
       "orig_w": 3648,
       "orig_h": 5472
     },
@@ -945,34 +563,8 @@
       "V_std": 4.5411727548422185,
       "grad_med": 22.0,
       "grad_std": 48.80362410036305,
-      "id": 28,
+      "id": 14,
       "filename": "pexels-introspectivedsgn-9195135.jpg",
-      "orig_w": 3648,
-      "orig_h": 5472
-    },
-    {
-      "box": [
-        358,
-        1024,
-        136,
-        153
-      ],
-      "L_mean": 54.760236447520185,
-      "a_mean": 122.63730296039985,
-      "b_mean": 137.68223760092272,
-      "L_std": 7.512423452789252,
-      "a_std": 1.646938100182011,
-      "b_std": 1.621014839780381,
-      "H_mean": 38.87985390234525,
-      "S_mean": 78.9240676662822,
-      "V_mean": 53.64547289504037,
-      "H_std": 7.712401930580211,
-      "S_std": 8.62674915514584,
-      "V_std": 6.376219356087704,
-      "grad_med": 19.235384061671343,
-      "grad_std": 59.082097025031494,
-      "id": 29,
-      "filename": "pexels-introspectivedsgn-9538592.jpg",
       "orig_w": 3648,
       "orig_h": 5472
     },
@@ -997,7 +589,7 @@
       "V_std": 15.50418328198494,
       "grad_med": 5.0990195135927845,
       "grad_std": 90.47281755517382,
-      "id": 30,
+      "id": 15,
       "filename": "pexels-jackson-tahmoush-172085288-11787098.jpg",
       "orig_w": 4672,
       "orig_h": 4672
@@ -1023,7 +615,7 @@
       "V_std": 20.998320807508875,
       "grad_med": 13.416407864998739,
       "grad_std": 67.65178252689367,
-      "id": 31,
+      "id": 16,
       "filename": "pexels-jimmy-liao-3615017-35398732.jpg",
       "orig_w": 7952,
       "orig_h": 5304
@@ -1049,88 +641,10 @@
       "V_std": 28.1745418402131,
       "grad_med": 13.341664064126334,
       "grad_std": 86.47582504632378,
-      "id": 32,
+      "id": 17,
       "filename": "pexels-john-one-922896241-30641513.jpg",
       "orig_w": 3758,
       "orig_h": 5637
-    },
-    {
-      "box": [
-        187,
-        1024,
-        136,
-        153
-      ],
-      "L_mean": 48.9822183775471,
-      "a_mean": 128.0,
-      "b_mean": 128.0,
-      "L_std": 23.7182327872736,
-      "a_std": 0.0,
-      "b_std": 0.0,
-      "H_mean": 0.0,
-      "S_mean": 0.0,
-      "V_mean": 47.05445021145713,
-      "H_std": 0.0,
-      "S_std": 0.0,
-      "V_std": 20.581874960488797,
-      "grad_med": 25.495097567963924,
-      "grad_std": 69.32148904205,
-      "id": 33,
-      "filename": "pexels-marco-f-2149532639-40327784.jpg",
-      "orig_w": 5152,
-      "orig_h": 7728
-    },
-    {
-      "box": [
-        528,
-        1024,
-        136,
-        153
-      ],
-      "L_mean": 53.49418492887351,
-      "a_mean": 129.14009034986543,
-      "b_mean": 125.84323337178009,
-      "L_std": 27.180423785468175,
-      "a_std": 1.7781437797131425,
-      "b_std": 2.182981641144798,
-      "H_mean": 121.73442906574394,
-      "S_mean": 34.402297193387156,
-      "V_mean": 55.160755478662054,
-      "H_std": 42.48746363661914,
-      "S_std": 37.38473980374662,
-      "V_std": 24.69236448667666,
-      "grad_med": 23.53720459187964,
-      "grad_std": 87.16101293841106,
-      "id": 34,
-      "filename": "pexels-pnw-prod-7062205.jpg",
-      "orig_w": 4024,
-      "orig_h": 6048
-    },
-    {
-      "box": [
-        358,
-        1024,
-        136,
-        153
-      ],
-      "L_mean": 42.54853902345252,
-      "a_mean": 131.17233756247597,
-      "b_mean": 132.79171472510572,
-      "L_std": 6.114374185745719,
-      "a_std": 0.7761832721593285,
-      "b_std": 1.1272227309155816,
-      "H_mean": 11.778306420607459,
-      "S_mean": 72.25701653210304,
-      "V_mean": 48.266580161476355,
-      "H_std": 12.703057222530557,
-      "S_std": 7.869219730383459,
-      "V_std": 5.513763666106941,
-      "grad_med": 11.313708498984761,
-      "grad_std": 46.08675713977212,
-      "id": 35,
-      "filename": "pexels-stasm4m-15845619.jpg",
-      "orig_w": 4000,
-      "orig_h": 6000
     },
     {
       "box": [
@@ -1153,7 +667,7 @@
       "V_std": 17.102101514181598,
       "grad_med": 14.422205101855956,
       "grad_std": 64.48234526720137,
-      "id": 36,
+      "id": 18,
       "filename": "pexels-theshuttervision-9370029.jpg",
       "orig_w": 3728,
       "orig_h": 5592
@@ -1179,7 +693,7 @@
       "V_std": 25.722436368840228,
       "grad_med": 11.045361017187261,
       "grad_std": 81.21390764751465,
-      "id": 37,
+      "id": 19,
       "filename": "pexels-zeeshaanshabbir-9824728.jpg",
       "orig_w": 3456,
       "orig_h": 5184

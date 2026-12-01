@@ -1,7 +1,7 @@
 """
-Benchmark y Evaluación del Dataset Completo de 37 Aceras Urbanas.
+Benchmark y evaluación del dataset disponible de aceras urbanas.
 Ejecuta los Detectores (M1: Bordes, M2: Color, Ensamble OR) y el Analizador de Paso Peatonal (INEN 2243)
-sobre cada una de las 37 imágenes reales, registrando métricas de rendimiento y verificación de paso.
+sobre cada imagen real disponible, registrando métricas de rendimiento y verificación de paso.
 """
 
 import os
@@ -23,7 +23,7 @@ def run_benchmark():
     dataset_dir = os.path.join("data", "dataset_37_aceras")
     files = sorted([f for f in os.listdir(dataset_dir) if f.lower().endswith(('.jpg', '.jpeg', '.png'))])
     print(f"===============================================================")
-    print(f"BENCHMARK COMPLETO: EVALUACIÓN DE 37 FOTOGRAFÍAS REALES")
+    print(f"BENCHMARK COMPLETO: EVALUACIÓN DE {len(files)} FOTOGRAFÍAS REALES")
     print(f"===============================================================")
 
     classifier = PavementClassifier()
@@ -85,7 +85,7 @@ def run_benchmark():
             "latency_ms": round(t_total, 1)
         }
         results.append(row)
-        print(f"[{idx:02d}/37] {filename[:28]:<28} | {classification['profile_name'][:24]:<24} | M1:{row['m1_meters']:4.2f}m M2:{row['m2_meters']:4.2f}m ENS:{row['ens_meters']:4.2f}m ({row['ens_status']}) | {t_total:5.1f}ms")
+        print(f"[{idx:02d}/{len(files):02d}] {filename[:28]:<28} | {classification['profile_name'][:24]:<24} | M1:{row['m1_meters']:4.2f}m M2:{row['m2_meters']:4.2f}m ENS:{row['ens_meters']:4.2f}m ({row['ens_status']}) | {t_total:5.1f}ms")
 
     df = pd.DataFrame(results)
     csv_path = os.path.join("data", "dataset_37_aceras", "catalogo_calibrado.csv")
