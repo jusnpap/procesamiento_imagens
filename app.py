@@ -51,7 +51,7 @@ from src.path_analyzer import SidewalkPathAnalyzer
 from src.evaluation import MethodComparator
 from src.report_generator import ObservationReportGenerator
 from src.pavement_classifier import PavementClassifier, standardize_image
-from src.groq_vision import analyze_image_with_groq
+from src.groq_vision import analyze_image_with_groq, draw_groq_detections
 
 
 @st.cache_data(show_spinner=False)
@@ -450,6 +450,11 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 # ----------------- TAB 1: ANÁLISIS EN VIVO -----------------
 with tab1:
     st.subheader(f"Caso en análisis: {image_name}")
+    semantic_detections = groq_diag.get("detecciones", []) if groq_diag and groq_diag.get("success") else []
+    ai_objects = [item.get("tipo", "") for item in semantic_detections]
+    if not ai_objects and groq_diag and groq_diag.get("success"):
+        ai_objects = groq_diag.get("obstaculos", [])
+    ai_objects = list(dict.fromkeys(str(item).strip() for item in ai_objects if str(item).strip()))
 
     # Banner de Estado Superior
     col_status_1, col_status_2, col_status_3, col_status_4, col_status_5 = st.columns([1.3, 1, 1, 1.3, 0.9])
@@ -470,8 +475,8 @@ with tab1:
         st.metric("Obstáculos Detectados", f"{active_res['obstacle_count']} elementos")
 
     with col_status_4:
-        ai_tag = groq_diag.get("clasificacion", "Vía Despejada") if groq_diag and groq_diag.get("success") else "PDI Clásico"
-        st.metric("Tipo Obstáculo (IA)", ai_tag)
+        st.metric("Objetos reconocidos por IA", len(ai_objects))
+        st.caption(", ".join(ai_objects) if ai_objects else "Sin objetos identificados")
 
     with col_status_5:
         st.metric("Latencia PDI", f"{active_res['elapsed_ms']} ms")
@@ -479,27 +484,17 @@ with tab1:
     # Tarjeta de Diagnóstico Inteligente Groq Vision (Qwen 3.8-27B Multimodal)
     if groq_diag and groq_diag.get("success"):
         ai_blur_text = "⚠️ Desenfoque Óptico detectado → Restauración Wiener aplicada automáticamente" if groq_diag.get("borrosa") and str(groq_diag.get("tipo_desenfoque")).lower() == "optico" else ("⚠️ Desenfoque de Movimiento detectado → Restauración Wiener aplicada" if groq_diag.get("borrosa") else "✅ Imagen nítida (sin desenfoque crítico)")
-        st.markdown(
-            f"""
-            <div style="background: linear-gradient(135deg, rgba(22, 36, 56, 0.9), rgba(16, 26, 42, 0.9)); 
-                        border: 1px solid #388bfd; border-radius: 10px; padding: 12px 18px; margin-bottom: 12px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <span style="font-size: 1.02rem; font-weight: 600; color: #58a6ff;">
-                        ⚡ Diagnóstico Inteligente con Groq Vision (Qwen 3.8-27B)
-                    </span>
-                    <span style="background: rgba(56, 139, 253, 0.2); border: 1px solid #388bfd; color: #79c0ff; padding: 2px 10px; border-radius: 12px; font-size: 0.78rem;">
-                        Inferencia IA: {groq_diag.get('elapsed_ms', 0)} ms
-                    </span>
-                </div>
-                <div style="font-size: 0.9rem; color: #c9d1d9; line-height: 1.5;">
-                    • <b>Clasificación Semántica:</b> <span style="color: #ff9b5e; font-weight: 600;">{groq_diag.get('clasificacion', 'Vía Despejada')}</span> ({', '.join(groq_diag.get('obstaculos', ['Ninguno']))})<br>
-                    • <b>Diagnóstico de Calidad:</b> {ai_blur_text}<br>
-                    • <b>Análisis del Entorno:</b> <i>"{groq_diag.get('resumen', '')}"</i>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
+        st.info(
+            f"**Reconocimiento visual con IA:** {', '.join(ai_objects) if ai_objects else 'No se identificaron objetos.'}  \n"
+            f"**Calidad:** {ai_blur_text}  \n"
+            f"**Entorno:** {groq_diag.get('resumen', '')}  \n"
+            f"**Tiempo de IA:** {groq_diag.get('elapsed_ms', 0)} ms"
         )
+        if semantic_detections:
+            with st.expander("Ver ubicación aproximada de cada objeto reconocido"):
+                semantic_image = draw_groq_detections(image_bgr, semantic_detections)
+                st.image(cv2.cvtColor(semantic_image, cv2.COLOR_BGR2RGB), use_container_width=True)
+                st.caption("Las cajas y su confianza son estimaciones de la IA; revísalas visualmente. La máscara PDI es un análisis separado.")
 
     # Perfil Estadístico del Pavimento (Calibrado con 37 Imágenes Reales)
     classifier = PavementClassifier()
