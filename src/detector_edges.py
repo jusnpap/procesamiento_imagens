@@ -97,6 +97,11 @@ class EdgeObstacleDetector:
             x, y, bw, bh = cv2.boundingRect(cnt)
             aspect_ratio = float(bw) / bh if bh > 0 else 0
 
+            box_area = max(1, bw * bh)
+            contour_fill = area / box_area
+            if y + bh >= int(h * 0.93) and bw >= int(w * 0.50) and contour_fill < 0.45:
+                continue
+
             # Descartar juntas de dilatación o ranuras superficiales delgadas
             if (bh <= 14 and aspect_ratio > 3.0) or (bw <= 14 and (bh / bw if bw > 0 else 0) > 3.0 and bh < 70):
                 continue
