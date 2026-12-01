@@ -61,6 +61,64 @@ def get_groq_analysis(img_bytes: bytes) -> dict:
     img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
     return analyze_image_with_groq(img)
 
+
+@st.cache_data(show_spinner=False, max_entries=12)
+def load_dataset_image(path: str, modified_ns: int) -> np.ndarray | None:
+    """Lee y normaliza una imagen del dataset una vez por versión del archivo."""
+    image = cv2.imread(path)
+    if image is None:
+        return None
+    return standardize_image(image, max_dim=1280)[0]
+
+
+@st.cache_data(show_spinner=False, max_entries=3)
+def get_cached_edge_result(
+    image: np.ndarray,
+    roi_mask: np.ndarray,
+    canny_low: int,
+    canny_high: int,
+    adaptive_block: int,
+    adaptive_c: int,
+    morph_ksize: int,
+    min_area: int,
+    filter_flush_covers: bool
+) -> dict:
+    detector = EdgeObstacleDetector(
+        canny_low=canny_low,
+        canny_high=canny_high,
+        adaptive_block=adaptive_block,
+        adaptive_c=adaptive_c,
+        morph_ksize=morph_ksize,
+        min_area=min_area,
+        filter_flush_covers=filter_flush_covers
+    )
+    return detector.detect(image, roi_mask)
+
+
+@st.cache_data(show_spinner=False, max_entries=3)
+def get_cached_color_result(
+    image: np.ndarray,
+    roi_mask: np.ndarray,
+    lab_tol_l: int,
+    lab_tol_a: int,
+    lab_tol_b: int,
+    sat_min: int,
+    morph_ksize: int,
+    min_area: int,
+    filter_flush_covers: bool,
+    sample_pos: tuple[float, float] | None
+) -> dict:
+    detector = ColorRegionObstacleDetector(
+        lab_tolerance_l=lab_tol_l,
+        lab_tolerance_a=lab_tol_a,
+        lab_tolerance_b=lab_tol_b,
+        sat_min=sat_min,
+        morph_ksize=morph_ksize,
+        min_area=min_area,
+        filter_flush_covers=filter_flush_covers
+    )
+    return detector.detect(image, roi_mask, sample_pos_pct=sample_pos)
+
 # Configuración de página de Streamlit
 st.set_page_config(
     page_title="RutaAccesible - Visión Artificial Peatonal",
@@ -89,6 +147,7 @@ with st.sidebar:
 
     image_bgr = None
     image_name = ""
+    image_is_standardized = False
 
     if source_choice == "Dataset Calibrado (37 Fotografías Reales)":
         dataset_dir = "data/dataset_37_aceras"
@@ -102,14 +161,16 @@ with st.sidebar:
             selected_ds = st.selectbox("Seleccione fotografía del dataset:", list(dataset_options.keys()), index=1)
             sample_path = dataset_options[selected_ds]
             if os.path.exists(sample_path):
-                image_bgr = cv2.imread(sample_path)
+                image_bgr = load_dataset_image(sample_path, os.stat(sample_path).st_mtime_ns)
+                image_is_standardized = image_bgr is not None
                 image_name = selected_ds
         else:
             files_ds = sorted([f for f in os.listdir(dataset_dir) if f.lower().endswith(('.jpg', '.jpeg', '.png'))])
             selected_file = st.selectbox("Seleccione fotografía:", files_ds, index=0)
             sample_path = os.path.join(dataset_dir, selected_file)
             if os.path.exists(sample_path):
-                image_bgr = cv2.imread(sample_path)
+                image_bgr = load_dataset_image(sample_path, os.stat(sample_path).st_mtime_ns)
+                image_is_standardized = image_bgr is not None
                 image_name = selected_file
 
     elif source_choice == "Dataset de Prueba Sintético (5 Casos)":
@@ -123,7 +184,8 @@ with st.sidebar:
         selected_sample = st.selectbox("Seleccione caso urbano:", list(sample_files.keys()), index=1)
         sample_path = sample_files[selected_sample]
         if os.path.exists(sample_path):
-            image_bgr = cv2.imread(sample_path)
+            image_bgr = load_dataset_image(sample_path, os.stat(sample_path).st_mtime_ns)
+            image_is_standardized = image_bgr is not None
             image_name = selected_sample
     else:
         uploaded_file = st.file_uploader("Cargar fotografía de acera (JPG/PNG):", type=["jpg", "jpeg", "png"])
@@ -132,7 +194,7 @@ with st.sidebar:
             image_bgr = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
             image_name = uploaded_file.name
 
-    if image_bgr is not None:
+    if image_bgr is not None and not image_is_standardized:
         image_bgr, scale_used = standardize_image(image_bgr, max_dim=1280)
 
     st.markdown("---")
@@ -321,8 +383,10 @@ elif roi_mode.startswith("Personalizado"):
 else:
     roi_mask = np.ones((h_orig, w_orig), dtype=np.uint8) * 255
 
-# 2. Instanciar Detectores
-detector_edge = EdgeObstacleDetector(
+# 2. Ejecutar detectores con caché independiente por método
+res_edge = get_cached_edge_result(
+    image_bgr,
+    roi_mask,
     canny_low=canny_low,
     canny_high=canny_high,
     adaptive_block=adapt_block,
@@ -331,20 +395,18 @@ detector_edge = EdgeObstacleDetector(
     min_area=min_area_1,
     filter_flush_covers=filter_flush_covers
 )
-
-detector_color = ColorRegionObstacleDetector(
-    lab_tolerance_l=lab_tol_l,
-    lab_tolerance_a=lab_tol_a,
-    lab_tolerance_b=lab_tol_b,
+res_color = get_cached_color_result(
+    image_bgr,
+    roi_mask,
+    lab_tol_l=lab_tol_l,
+    lab_tol_a=lab_tol_a,
+    lab_tol_b=lab_tol_b,
     sat_min=sat_min,
     morph_ksize=morph_ksize_2,
     min_area=min_area_2,
-    filter_flush_covers=filter_flush_covers
+    filter_flush_covers=filter_flush_covers,
+    sample_pos=sample_pos
 )
-
-# 3. Ejecutar ambos métodos para permitir comparación continua
-res_edge = detector_edge.detect(image_bgr, roi_mask)
-res_color = detector_color.detect(image_bgr, roi_mask, sample_pos_pct=sample_pos)
 
 # Selección del resultado según el método activo
 if active_method.startswith("Método 1"):
