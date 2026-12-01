@@ -334,12 +334,12 @@ def auto_detect_sidewalk_roi(image_bgr: np.ndarray, orientation: str = "auto") -
         ], dtype=np.int32)
 
     if orientation == "center":
-        # Trapecio Peatonal Centrado Estándar
+        # La perspectiva de las muestras centradas converge a 25%-75% en el horizonte.
         return np.array([
-            [int(w * 0.12), h],
-            [int(w * 0.88), h],
-            [int(w * 0.65), int(h * 0.45)],
-            [int(w * 0.35), int(h * 0.45)]
+            [int(w * 0.15), h],
+            [int(w * 0.85), h],
+            [int(w * 0.75), int(h * 0.35)],
+            [int(w * 0.25), int(h * 0.35)]
         ], dtype=np.int32)
 
     # Modo Auto Adaptativo: Análisis colorimétrico por perfiles

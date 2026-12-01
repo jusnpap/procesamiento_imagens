@@ -297,15 +297,18 @@ if enable_restoration:
 
 # 1. Definir ROI de la acera según orientación detectada o seleccionada
 if roi_mode.startswith("Auto-Detección") or roi_mode.startswith("Automático"):
-    ai_lado = str(groq_diag.get("lado_acera", "auto")).lower() if groq_diag and groq_diag.get("success") else "auto"
-    if "izq" in ai_lado:
-        _, roi_mask = apply_roi_mask(image_bgr, mode="left")
-    elif "der" in ai_lado:
-        _, roi_mask = apply_roi_mask(image_bgr, mode="right")
-    elif "centro" in ai_lado:
+    if source_choice == "Dataset de Prueba Sintético (5 Casos)":
         _, roi_mask = apply_roi_mask(image_bgr, mode="center")
     else:
-        _, roi_mask = apply_roi_mask(image_bgr, mode="adaptive")
+        ai_lado = str(groq_diag.get("lado_acera", "auto")).lower() if groq_diag and groq_diag.get("success") else "auto"
+        if "izq" in ai_lado:
+            _, roi_mask = apply_roi_mask(image_bgr, mode="left")
+        elif "der" in ai_lado:
+            _, roi_mask = apply_roi_mask(image_bgr, mode="right")
+        elif "centro" in ai_lado:
+            _, roi_mask = apply_roi_mask(image_bgr, mode="center")
+        else:
+            _, roi_mask = apply_roi_mask(image_bgr, mode="adaptive")
 elif "Izquierda" in roi_mode:
     _, roi_mask = apply_roi_mask(image_bgr, mode="left")
 elif "Derecha" in roi_mode:
