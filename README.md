@@ -1,5 +1,7 @@
 # 🚶‍♂️ RutaAccesible: Análisis Visual de Obstáculos en Aceras
 
+Open-source Python computer vision pipeline for sidewalk obstacle detection and pedestrian accessibility auditing (INEN 2243 / ADA).
+
 > **Asignatura:** Procesamiento Digital de Imágenes (PDI)  
 > **Carrera:** Computación – Sexto Semestre  
 > **Evaluación:** Segunda Parcial  
